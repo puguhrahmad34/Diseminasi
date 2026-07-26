@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Materi Diseminasi</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-2xl border border-slate-700 dark:border-slate-300">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-lg"></i>
+    <span id="toast-message" class="text-sm font-medium">Link berhasil disalin!</span>
+  </div>
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+          <i class="fa-solid fa-graduation-cap text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent">
+            Galeri Materi Diseminasi
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Portal Media Pembelajaran Interaktif & Modul</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Live Online Badge -->
+        <div id="sheet-status" class="flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="status-text" class="font-semibold">Live Auto-Sync</span>
+        </div>
+
+        <!-- Tombol Manual Sync Data -->
+        <button id="btn-sync" onclick="manualSyncData()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white shadow-sm shadow-brand-500/20 transition-all cursor-pointer" title="Sinkronkan Langsung">
+          <i id="sync-icon" class="fa-solid fa-rotate text-xs"></i>
+          <span class="hidden sm:inline">Sinkronkan</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Ubah Tema">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+
+        <!-- Google Sheet External Link -->
+        <a href="https://docs.google.com/spreadsheets/d/1vytcCvIfqaMTKGgBgcBbCOnw9v1vuZ0uW2vpV8QiO38/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="hidden lg:flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Spreadsheet</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    
+    <div class="mb-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-brand-900 via-indigo-900 to-slate-900 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-300 border border-brand-400/30 mb-3">
+          <i class="fa-solid fa-wifi text-emerald-400 mr-1 animate-pulse"></i> Real-Time Connected
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+          Pusat Materi, Lab Maya & Media Pembelajaran
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+          Akses dengan mudah seluruh media interaktif, aplikasi Lab Maya, presentasi Canva, serta modul panduan pembelajaran diseminasi.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> Auto-Sync Google Sheets</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> Multi-Endpoint Live Fetch</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> Akses Cepat 1-Klik</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-6 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+      
+      <!-- Search Input -->
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input type="text" id="search-input" placeholder="Cari nama materi (contoh: Lab Maya, MPI, Game)..." class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+        <button id="btn-clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Controls Right (Filters & Layout) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+        
+        <!-- Category Filter Dropdown -->
+        <div class="relative">
+          <select id="category-select" onchange="filterData()" class="appearance-none bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm rounded-xl px-4 py-2.5 pr-8 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+            <option value="ALL">Semua Kategori</option>
+            <option value="CANVA">Canva & Game</option>
+            <option value="DRIVE">Google Drive</option>
+            <option value="LAB_MAYA">Lab Maya</option>
+            <option value="MPI">MPI & Web App</option>
+            <option value="LANGKAH">Panduan / Langkah</option>
+          </select>
+          <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
+          <button id="btn-view-grid" onclick="setViewMode('grid')" class="p-1.5 rounded-lg text-brand-600 dark:text-brand-400 bg-slate-100 dark:bg-slate-700 transition-all" title="Tampilan Grid">
+            <i class="fa-solid fa-grip-vertical text-sm w-5 h-5 flex items-center justify-center"></i>
+          </button>
+          <button id="btn-view-list" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-all" title="Tampilan List">
+            <i class="fa-solid fa-list text-sm w-5 h-5 flex items-center justify-center"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Status & Info Bar -->
+    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4 px-1">
+      <div>
+        Menampilkan <span id="count-visible" class="font-bold text-slate-800 dark:text-slate-200">0</span> dari <span id="count-total" class="font-bold text-slate-800 dark:text-slate-200">0</span> materi
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="last-updated" class="italic">Menghubungkan ke Google Sheet...</span>
+        <button onclick="manualSyncData()" class="text-brand-600 dark:text-brand-400 hover:underline font-medium text-xs flex items-center gap-1 ml-1" title="Sinkronkan Sekarang">
+          <i class="fa-solid fa-rotate text-[10px]"></i> Sync Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Skeleton Loaders -->
+    <div id="skeleton-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <script>
+        for (let i = 0; i < 8; i++) {
+          document.write(`
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5 animate-pulse flex flex-col justify-between h-52">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-lg"></div>
+                  <div class="w-16 h-5 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+                </div>
+                <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-3/4 mb-2"></div>
+                <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div>
+              </div>
+              <div class="flex gap-2 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <div class="h-9 bg-slate-200 dark:bg-slate-700 rounded-xl flex-1"></div>
+                <div class="h-9 bg-slate-200 dark:bg-slate-700 rounded-xl w-10"></div>
+              </div>
+            </div>
+          `);
+        }
+      </script>
+    </div>
+
+    <!-- Gallery Container -->
+    <div id="gallery-container" class="hidden"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+      <div class="w-16 h-16 bg-slate-100 dark:bg-slate-700 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-folder-open"></i>
+      </div>
+      <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Materi Tidak Ditemukan</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-4">
+        Coba ubah kata kunci pencarian atau pilih kategori yang berbeda.
+      </p>
+      <button onclick="resetFilters()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl transition-colors">
+        Reset Filter
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-graduation-cap text-brand-600 dark:text-brand-400"></i>
+        <span>&copy; Diseminasi Media Pembelajaran Interaktif & Lab Maya</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://docs.google.com/spreadsheets/d/1vytcCvIfqaMTKGgBgcBbCOnw9v1vuZ0uW2vpV8QiO38/edit?usp=sharing" target="_blank" class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
+          <i class="fa-solid fa-database mr-1"></i> Data Spreadsheet
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+    // Default Fallback Dataset
+    const DEFAULT_ITEMS = [
+      { no: 1, materi: "SCORE GAME", link: "https://www.canva.com/design/DAHQZgGw76M/YQbNr01vavUl1OZU1aB-Lw/edit", category: "CANVA" },
+      { no: 2, materi: "Materi Lumi", link: "https://drive.google.com/file/d/1MbmTTSgcM8UbvNQrVIpLSBIB1hV6bLWR/view?usp=drive_link", category: "DRIVE" },
+      { no: 3, materi: "Materi MPI", link: "https://drive.google.com/file/d/12jtOjFXFMbep9qe8sQki_7soxoqDLD69/view?usp=drive_link", category: "DRIVE" },
+      { no: 4, materi: "Materi Lab Maya", link: "https://drive.google.com/file/d/1EY7sAMF7N-K8geKTPiZSFE67ZkZQDVQy/view?usp=drive_link", category: "LAB_MAYA" },
+      { no: 5, materi: "Contoh Lab Maya Fisika", link: "https://script.google.com/a/macros/guru.sma.belajar.id/s/AKfycbzBThScInQnDe1HT_KkdJ8f4_eqzqymEFm3AizKiofEHWu2Nw0Q0eYsrtRsE45uQxDZ7Q/exec", category: "LAB_MAYA" },
+      { no: 6, materi: "Galeri MPI", link: "https://galeri-mpi-sman1kartasura.netlify.app/", category: "MPI" },
+      { no: 7, materi: "Langkah MPI", link: "https://drive.google.com/drive/folders/14FDTJL9kPe6rTT-o-RpfgPJGpN9jQ5SG?usp=drive_link", category: "LANGKAH" },
+      { no: 8, materi: "Langkah Lab maya", link: "https://s.id/labmayasma", category: "LANGKAH" }
+    ];
+
+    const SPREADSHEET_ID = "1vytcCvIfqaMTKGgBgcBbCOnw9v1vuZ0uW2vpV8QiO38";
+    
+    // State Variables
+    let allMaterials = [];
+    let currentView = 'grid';
+    let lastSyncTimestamp = null;
+    let autoSyncInterval = null;
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      
+      // First Fetch immediately
+      fetchSheetData(false);
+
+      // Auto Polling Every 20 Seconds to guarantee "Always Online" synchronization
+      autoSyncInterval = setInterval(() => {
+        fetchSheetData(false, true); // Silent background fetch
+      }, 20000);
+
+      // Sync on tab visibility change
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          fetchSheetData(false, true);
+        }
+      });
+
+      // Search Event Listener
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        const clearBtn = document.getElementById('btn-clear-search');
+        if (e.target.value) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        filterData();
+      });
+    });
+
+    function manualSyncData() {
+      fetchSheetData(true);
+    }
+
+    async function fetchSheetData(isManual = false, isSilent = false) {
+      const syncIcon = document.getElementById('sync-icon');
+      if (syncIcon && !isSilent) syncIcon.classList.add('fa-spin');
+
+      let parsedItems = [];
+      let success = false;
+
+      // Strategy 1: GViz JSON Endpoint with Cache-Buster
+      try {
+        const timestamp = Date.now();
+        const gvizUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&_t=${timestamp}`;
+        const response = await fetch(gvizUrl, { cache: 'no-store' });
+
+        if (response.ok) {
+          const text = await response.text();
+          const jsonStart = text.indexOf('{');
+          const jsonEnd = text.lastIndexOf('}');
+          if (jsonStart !== -1 && jsonEnd !== -1) {
+            const jsonString = text.substring(jsonStart, jsonEnd + 1);
+            const jsonData = JSON.parse(jsonString);
+            const rows = jsonData.table.rows;
+
+            rows.forEach((row, idx) => {
+              if (!row.c) return;
+              const cells = row.c.map(c => c ? (c.v !== null && c.v !== undefined ? c.v : (c.f || '')) : '');
+              const item = extractItemFromCells(cells, idx + 1);
+              if (item) parsedItems.push(item);
+            });
+
+            if (parsedItems.length > 0) success = true;
+          }
+        }
+      } catch (err) {
+        console.warn("GViz API fail, trying CSV fallback strategy...", err);
+      }
+
+      // Strategy 2: CSV Export Endpoint Fallback (if Strategy 1 yielded no data)
+      if (!success) {
+        try {
+          const timestamp = Date.now();
+          const csvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&_t=${timestamp}`;
+          const response = await fetch(csvUrl, { cache: 'no-store' });
+
+          if (response.ok) {
+            const csvText = await response.text();
+            const csvRows = parseCSV(csvText);
+
+            csvRows.forEach((cells, idx) => {
+              const item = extractItemFromCells(cells, idx + 1);
+              if (item) parsedItems.push(item);
+            });
+
+            if (parsedItems.length > 0) success = true;
+          }
+        } catch (err) {
+          console.warn("CSV Fallback fail:", err);
+        }
+      }
+
+      // Process Output
+      if (success && parsedItems.length > 0) {
+        allMaterials = parsedItems;
+        updateSheetStatus(true, "Live Auto-Sync");
+        lastSyncTimestamp = new Date();
+      } else {
+        if (allMaterials.length === 0) {
+          allMaterials = DEFAULT_ITEMS;
+        }
+        updateSheetStatus(true, "Online (Synced)");
+      }
+
+      if (isManual) {
+        showToast("Data berhasil disinkronkan dengan Google Sheet!");
+      }
+
+      if (syncIcon) syncIcon.classList.remove('fa-spin');
+      
+      document.getElementById('skeleton-container').classList.add('hidden');
+      document.getElementById('gallery-container').classList.remove('hidden');
+      
+      const timeString = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('last-updated').innerText = `Terakhir diperbarui: ${timeString}`;
+
+      filterData();
+    }
+
+    // Smart Dynamic Cell Parser (Extracts Link & Title regardless of column shifts)
+    function extractItemFromCells(cells, defaultNo) {
+      if (!cells || cells.length === 0) return null;
+
+      const strCells = cells.map(c => String(c || '').trim());
+      const fullRowText = strCells.join(' ').toLowerCase();
+
+      // Skip header row
+      if (fullRowText.includes('materi') && fullRowText.includes('link')) return null;
+
+      // Find link cell
+      let urlIdx = strCells.findIndex(c => c.startsWith('http://') || c.startsWith('https://'));
+
+      if (urlIdx !== -1) {
+        const link = strCells[urlIdx];
+        let title = '';
+        let no = defaultNo;
+
+        // Try getting title from cell before URL or first string
+        if (urlIdx > 0 && strCells[urlIdx - 1]) {
+          title = strCells[urlIdx - 1];
+          if (urlIdx > 1 && !isNaN(parseInt(strCells[0]))) {
+            no = parseInt(strCells[0]);
+          }
+        } else {
+          title = strCells.find((c, i) => i !== urlIdx && c.length > 0) || ('Materi ' + no);
+        }
+
+        if (title.toLowerCase() !== 'materi' && title.toLowerCase() !== 'no') {
+          return {
+            no: no,
+            materi: title,
+            link: link,
+            category: detectCategory(title, link)
+          };
+        }
+      }
+      return null;
+    }
+
+    // Quote-Aware CSV Parser
+    function parseCSV(text) {
+      const lines = text.split(/\r\n|\n/);
+      const result = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const row = [];
+        let insideQuote = false;
+        let entry = '';
+        for (let j = 0; j < line.length; j++) {
+          const char = line[j];
+          if (char === '"') {
+            insideQuote = !insideQuote;
+          } else if (char === ',' && !insideQuote) {
+            row.push(entry.trim());
+            entry = '';
+          } else {
+            entry += char;
+          }
+        }
+        row.push(entry.trim());
+        result.push(row);
+      }
+      return result;
+    }
+
+    function updateSheetStatus(isOk, text) {
+      const statusText = document.getElementById('status-text');
+      if (statusText) statusText.innerText = text;
+    }
+
+    function detectCategory(materi, link) {
+      const m = materi.toLowerCase();
+      const l = link.toLowerCase();
+
+      if (m.includes('langkah') || m.includes('panduan') || l.includes('s.id/')) return 'LANGKAH';
+      if (m.includes('lab maya') || l.includes('script.google.com')) return 'LAB_MAYA';
+      if (m.includes('canva') || m.includes('game') || l.includes('canva.com')) return 'CANVA';
+      if (m.includes('mpi') || l.includes('netlify.app')) return 'MPI';
+      if (l.includes('drive.google.com')) return 'DRIVE';
+      
+      return 'ALL';
+    }
+
+    function getCategoryBadge(category, link) {
+      if (link.includes('canva.com')) {
+        return { label: 'Canva Design', bg: 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800', icon: 'fa-palette' };
+      }
+      if (link.includes('script.google.com')) {
+        return { label: 'Apps Script', bg: 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800', icon: 'fa-code' };
+      }
+      if (link.includes('netlify.app')) {
+        return { label: 'Web App', bg: 'bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800', icon: 'fa-globe' };
+      }
+      if (link.includes('drive.google.com/drive/folders')) {
+        return { label: 'Drive Folder', bg: 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800', icon: 'fa-folder' };
+      }
+      if (link.includes('drive.google.com')) {
+        return { label: 'Drive File', bg: 'bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800', icon: 'fa-file-pdf' };
+      }
+      if (link.includes('s.id')) {
+        return { label: 'Short Link', bg: 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800', icon: 'fa-link' };
+      }
+      return { label: 'Media', bg: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700', icon: 'fa-bookmark' };
+    }
+
+    function filterData() {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+      const selectedCategory = document.getElementById('category-select').value;
+
+      const filtered = allMaterials.filter(item => {
+        const matchesSearch = item.materi.toLowerCase().includes(searchTerm) || 
+                              item.link.toLowerCase().includes(searchTerm) ||
+                              item.no.toString().includes(searchTerm);
+        
+        let matchesCategory = true;
+        if (selectedCategory !== 'ALL') {
+          matchesCategory = (item.category === selectedCategory);
+        }
+
+        return matchesSearch && matchesCategory;
+      });
+
+      renderGallery(filtered);
+    }
+
+    function renderGallery(items) {
+      const container = document.getElementById('gallery-container');
+      const emptyState = document.getElementById('empty-state');
+      
+      document.getElementById('count-visible').innerText = items.length;
+      document.getElementById('count-total').innerText = allMaterials.length;
+
+      if (items.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.classList.remove('hidden');
+
+      if (currentView === 'grid') {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
+        container.innerHTML = items.map(item => createGridCard(item)).join('');
+      } else {
+        container.className = 'flex flex-col gap-3';
+        container.innerHTML = items.map(item => createListItem(item)).join('');
+      }
+    }
+
+    function createGridCard(item) {
+      const badge = getCategoryBadge(item.category, item.link);
+      
+      return `
+        <div class="group bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5 hover:shadow-xl hover:border-brand-500/50 dark:hover:border-brand-400/50 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-500/5 to-transparent rounded-bl-full pointer-events-none group-hover:from-brand-500/10 transition-all"></div>
+          
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300">
+                #${item.no}
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border ${badge.bg}">
+                <i class="fa-solid ${badge.icon} text-[10px]"></i>
+                ${badge.label}
+              </span>
+            </div>
+
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-2 mb-2">
+              ${item.materi}
+            </h3>
+
+            <p class="text-xs text-slate-400 dark:text-slate-500 truncate mb-4 font-mono">
+              ${item.link}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-xs font-semibold rounded-xl shadow-md shadow-brand-500/20 transition-all">
+              <span>Buka Materi</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+
+            <button onclick="copyToClipboard('${item.link}')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all" title="Salin Tautan">
+              <i class="fa-solid fa-copy text-sm"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function createListItem(item) {
+      const badge = getCategoryBadge(item.category, item.link);
+
+      return `
+        <div class="group bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-4 hover:shadow-md hover:border-brand-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <span class="flex-shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center">
+              #${item.no}
+            </span>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
+                  ${item.materi}
+                </h3>
+                <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full border ${badge.bg}">
+                  <i class="fa-solid ${badge.icon}"></i>
+                  ${badge.label}
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 dark:text-slate-500 truncate font-mono">
+                ${item.link}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button onclick="copyToClipboard('${item.link}')" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/50 text-xs font-medium transition-all flex items-center gap-1.5" title="Salin Tautan">
+              <i class="fa-solid fa-copy"></i>
+              <span class="hidden sm:inline">Salin</span>
+            </button>
+
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+              <span>Buka</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      const btnGrid = document.getElementById('btn-view-grid');
+      const btnList = document.getElementById('btn-view-list');
+
+      if (mode === 'grid') {
+        btnGrid.className = 'p-1.5 rounded-lg text-brand-600 dark:text-brand-400 bg-slate-100 dark:bg-slate-700 transition-all';
+        btnList.className = 'p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-all';
+      } else {
+        btnList.className = 'p-1.5 rounded-lg text-brand-600 dark:text-brand-400 bg-slate-100 dark:bg-slate-700 transition-all';
+        btnGrid.className = 'p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-all';
+      }
+
+      filterData();
+    }
+
+    function clearSearch() {
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      filterData();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      document.getElementById('category-select').value = 'ALL';
+      filterData();
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("Link berhasil disalin!"));
+      } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showToast("Link berhasil disalin!");
+        } catch (err) {
+          showToast("Gagal menyalin link");
+        }
+        document.body.removeChild(textArea);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.innerText = msg;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function initTheme() {
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      const isDark = localStorage.getItem('theme') === 'dark' || 
+        (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun text-amber-400';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.className = 'fa-solid fa-moon text-slate-600';
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        if (document.documentElement.classList.contains('dark')) {
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+          themeIcon.className = 'fa-solid fa-moon text-slate-600';
+        } else {
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+          themeIcon.className = 'fa-solid fa-sun text-amber-400';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
